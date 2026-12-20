@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAKIM | سامانه هوشمند مدرسه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="logo">H</div>
+    <h1>HAKIM SCHOOL</h1>
+    <p>سامانه هوشمند مدیریت مدرسه حکیم</p>
+
+    <form id="loginForm">
+      <label>ایمیل حساب کاربری</label>
+      <input id="email" type="email" placeholder="ایمیل خود را وارد کنید" required>
+
+      <label>رمز عبور</label>
+      <input id="password" type="password" placeholder="رمز عبور" required>
+
+      <button type="submit">ورود به سامانه</button>
+      <p id="loginMessage"></p>
+    </form>
+    <small>Hakim School Management System</small>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">H</div>
+      <div>
+        <h2>HAKIM</h2>
+        <span>School System</span>
+      </div>
+    </div>
+
+    <div class="menu-title">منوی اصلی</div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ داشبورد</button>
+      <button class="nav" data-page="classes">▣ مدیریت کلاس‌ها</button>
+      <button class="nav" data-page="students">♙ دانش‌آموزان</button>
+      <button class="nav" data-page="teachers">♧ معلمان</button>
+      <button class="nav" data-page="attendance">☑ حضور و غیاب</button>
+      <button class="nav" data-page="scores">🏆 امتیازها</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="logoutBtn" class="logout">خروج از حساب ↗</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn">☰</button>
+      <div>
+        <h3 id="pageTitle">داشبورد مدیریت</h3>
+        <span>مدرسه حکیم تربت حیدریه</span>
+      </div>
+      <div class="profile">
+        <div class="avatar">H</div>
+        <span id="userEmail">مدیر سامانه</span>
+      </div>
+    </header>
+
+    <section class="content" id="dashboard">
+      <div class="welcome">
+        <div>
+          <span>WELCOME TO HAKIM</span>
+          <h1>خوش آمدید 👋</h1>
+          <p>به سامانه مدیریت هوشمند مدرسه حکیم خوش آمدید.</p>
+        </div>
+        <div class="welcome-icon">🎓</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-icon blue">▣</div>
+          <span>تعداد کلاس‌ها</span>
+          <strong>۱۲</strong>
+          <small>سه پایه تحصیلی</small>
+        </div>
+        <div class="stat">
+          <div class="stat-icon purple">♙</div>
+          <span>دانش‌آموزان</span>
+          <strong id="studentCount">۰</strong>
+          <small>تعداد ثبت‌شده</small>
+        </div>
+        <div class="stat">
+          <div class="stat-icon green">♧</div>
+          <span>معلمان</span>
+          <strong id="teacherCount">۰</strong>
+          <small>حساب‌های تعریف‌شده</small>
+        </div>
+        <div class="stat">
+          <div class="stat-icon orange">🏆</div>
+          <span>امتیازهای ثبت‌شده</span>
+          <strong id="scoreCount">۰</strong>
+          <small>مجموع امتیازها</small>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>کلاس‌های مدرسه</h2>
+          <p>برای مشاهده جزئیات، کلاس موردنظر را انتخاب کنید.</p>
+        </div>
+        <button class="primary-btn" onclick="showPage('classes')">مشاهده همه</button>
+      </div>
+
+      <div id="dashboardClasses" class="class-grid"></div>
+    </section>
+
+    <section class="content" id="classes" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>مدیریت کلاس‌ها</h2>
+          <p>۱۲ کلاس پایه‌های هفتم، هشتم و نهم</p>
+        </div>
+      </div>
+      <div id="allClasses" class="class-grid"></div>
+    </section>
+
+    <section class="content" id="students" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>مدیریت دانش‌آموزان</h2>
+          <p>فهرست دانش‌آموزان هر کلاس</p>
+        </div>
+      </div>
+      <div class="panel">
+        <select id="studentClass">
+          <option value="">انتخاب کلاس</option>
+        </select>
+        <div id="studentList">ابتدا یک کلاس انتخاب کنید.</div>
+      </div>
+    </section>
+
+    <section class="content" id="teachers" hidden>
+      <div class="section-heading">
+        <div>
+          <h2>مدیریت معلمان</h2>
+          <p>حساب‌های کاربری معلمان</p>
+        </div>
+      </div>
+      <div class="panel">
+        برای افزودن حساب معلم، از بخش مدیریت کاربران در نسخه مدیریتی استفاده خواهد شد.
+      </div>
+    </section>
+
+    <section class="content" id="attendance" hidden>
+      <h2>حضور و غیاب</h2>
+      <div class="panel">گزارش‌های حضور و غیاب پس از اتصال دیتابیس نمایش داده می‌شوند.</div>
+    </section>
+
+    <section class="content" id="scores" hidden>
+      <h2>امتیازهای دانش‌آموزان</h2>
+      <div class="panel">امتیازهای مسابقات کلاسی در این قسمت ثبت و نمایش داده خواهند شد.</div>
+    </section>
+
+    <section class="content" id="classDetail" hidden>
+      <button class="back-btn" onclick="showPage('classes')">→ بازگشت به کلاس‌ها</button>
+      <h2 id="className"></h2>
+      <div class="panel">
+        <h3>دانش‌آموزان این کلاس</h3>
+        <div id="classStudents"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
